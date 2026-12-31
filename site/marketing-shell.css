@@ -1,0 +1,93 @@
+:root {
+  color-scheme: light dark;
+  --paper: #f8f7f3;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --ink: #252928;
+  --muted: #4d5553;
+  --line: #cbc9c1;
+  --line-soft: #dedcd4;
+  --orange: #b85d2f;
+  --orange-strong: #873b1b;
+  --terracotta: #a24a2a;
+  --pink: #a63d68;
+  --yellow: #e9a922;
+  --sage: #dfe7df;
+  --focus: #075f79;
+  --shadow: 0 24px 60px rgb(37 41 40 / 12%);
+  --content-shadow: 0 14px 34px rgb(37 41 40 / 7%);
+  --sans: Almarai, 'Avenir Next', sans-serif;
+  --serif: 'Libre Baskerville', Georgia, serif;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+    --paper: #1c2422;
+    --surface: #252e2c;
+    --surface-raised: #303a37;
+    --ink: #f1ede3;
+    --muted: #c5c9c3;
+    --line: #66706c;
+    --line-soft: #46514e;
+    --orange: #e6a076;
+    --orange-strong: #f7c4a5;
+    --terracotta: #d97849;
+    --pink: #f09abb;
+    --yellow: #f0c75e;
+    --sage: #34423e;
+    --focus: #7dd8ec;
+    --shadow: 0 28px 70px rgb(0 0 0 / 32%);
+    --content-shadow: 0 16px 38px rgb(0 0 0 / 18%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #1c2422;
+    --surface: #252e2c;
+    --surface-raised: #303a37;
+    --ink: #f1ede3;
+    --muted: #c5c9c3;
+    --line: #66706c;
+    --line-soft: #46514e;
+    --orange: #e6a076;
+    --orange-strong: #f7c4a5;
+    --terracotta: #d97849;
+    --pink: #f09abb;
+    --yellow: #f0c75e;
+    --sage: #34423e;
+    --focus: #7dd8ec;
+    --shadow: 0 28px 70px rgb(0 0 0 / 32%);
+    --content-shadow: 0 16px 38px rgb(0 0 0 / 18%);
+  }
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+
+.aemilia-header{--paper:var(--docs-surface);--ink:var(--docs-text);background:var(--docs-surface);color:var(--docs-text);font-family:var(--docs-font)}
+.aemilia-header{position:sticky;top:0;z-index:20;border-bottom:1px solid transparent}.aemilia-header[data-scrolled=true]{border-bottom-color:color-mix(in srgb,var(--docs-text) 15%,transparent)}
+.aemilia-header-inner{width:100%;padding-inline:40px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.aemilia-header-inner{min-height:74px}
+.aemilia-identity{display:flex;align-items:center;gap:20px;flex:none}.aemilia-attribution{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.aemilia-name{font:700 24px/1.3 var(--serif);letter-spacing:-.04em;text-decoration:none}
+.aemilia-brand-divider{display:block;width:1px;height:24px;flex:none;background:var(--line)}
+.brand{display:inline-flex;align-items:center;text-decoration:none;min-height:44px}
+.brand-logo{display:block;width:138px;line-height:0}.brand-logo img{display:block;width:100%;height:auto}
+.brand-logo .brand-logo-dark{display:none}:root[data-theme=dark] .brand-logo-light{display:none}:root[data-theme=dark] .brand-logo-dark{display:block}
+.aemilia-links{display:flex;align-items:center;gap:28px;font-size:13px}
+.aemilia-links a{display:inline-flex;align-items:center;gap:7px;min-height:44px;text-decoration:none}
+.aemilia-links a:hover{font-weight:700;text-decoration:none}.aemilia-links a>svg{width:14px;height:14px;flex:none}.aemilia-links a>.service-mark{width:20px;height:20px}.github-mark{color:currentColor}.storybook-mark #Combined-Shape{fill:currentColor}.storybook-mark #S,.storybook-mark #bookmark{fill:var(--paper)}
+.aemilia-header a:hover{color:var(--ink)}
+.site-theme-toggle{display:inline-flex;flex:none;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer}
+.site-theme-toggle:hover{background:var(--surface-raised)}.site-theme-toggle:focus-visible{outline:0;box-shadow:inset 0 -2px var(--focus)}
+.site-theme-toggle .theme-sun{display:none}.site-theme-toggle[data-current-theme=dark] .theme-moon{display:none}.site-theme-toggle[data-current-theme=dark] .theme-sun{display:block}
+@media(max-width:1100px){.aemilia-header-inner{padding-inline:28px}}
+@media(min-width:900px){
+.aemilia-header-inner{display:grid;grid-template-columns:280px minmax(0,1fr);align-items:stretch;padding-inline:0;gap:0}
+.aemilia-identity{min-width:0;padding-inline:24px;gap:12px}.aemilia-name{font-size:22px}.brand-logo{width:118px}
+.aemilia-links{justify-self:end;padding-inline:28px}
+.aemilia-header::after{content:'';position:absolute;inset-block:0 -1px;inset-inline-start:279px;width:1px;background:color-mix(in srgb,var(--docs-text) 14%,transparent);pointer-events:none}
+}
+
+@media(max-width:899px){.aemilia-header-inner{padding-inline:20px}.aemilia-header-inner{padding-block:12px;flex-wrap:wrap;gap:4px 20px}.aemilia-identity{gap:16px}.aemilia-name{font-size:22px}.brand-logo{width:118px}.aemilia-links{gap:12px}.aemilia-header .aemilia-links{margin-left:auto}}
+@media(forced-colors:active){.site-theme-toggle:focus-visible{box-shadow:none;border-bottom:2px solid Highlight}}

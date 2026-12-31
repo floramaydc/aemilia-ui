@@ -1,0 +1,35 @@
+
+[data-aemilia-app-type] {
+  --editor-label-size: 11px;
+  --editor-value-size: 12px;
+  --editor-code-font-size: 10px;
+  --editor-code-line-height: 15px;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Libre Baskerville', Georgia, serif;
+  --font-mono: 'Courier New', ui-monospace, monospace;
+  --weight-regular: 400;
+  --weight-bold: 700;
+  --text-2xs: 10px;
+  --text-compact: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-search: 13px;
+  --text-feedback: 13px;
+  --text-agent-body: 12px;
+  --text-agent-title: 12px;
+  --text-agent-meta: 11px;
+  --text-md: 15px;
+  --text-lg: 17px;
+  --display-sm: 24px;
+  --display-md: 32px;
+  --display-lg: 40px;
+  --display-xl: 52px;
+  --display-2xl: 64px;
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.45;
+  --leading-relaxed: 1.6;
+  --tracking-normal: 0;
+  --tracking-display: -0.02em;
+  --tracking-display-tight: -0.03em;
+}

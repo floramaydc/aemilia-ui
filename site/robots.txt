@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /aemilia/storybook/
+Disallow: /aemilia/examples/render/
+Disallow: /aemilia/illustrations/
+Disallow: /aemilia/icons/
+Disallow: /aemilia/foundations/tokens/
+Sitemap: https://cdtoybox.com/aemilia/sitemap.xml

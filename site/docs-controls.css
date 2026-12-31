@@ -1,0 +1,132 @@
+.docs-ui .standard-searchbox{position:relative;box-sizing:border-box;display:flex;align-items:center;width:100%;min-width:0;height:var(--editor-control-height);border:0;border-radius:var(--shape-control);background:var(--color-surface-hover);color:var(--color-text-primary)}
+.docs-ui .standard-searchbox>svg{position:absolute;left:var(--editor-panel-padding);width:14px;height:14px;pointer-events:none;color:var(--color-text-secondary)}
+.docs-ui .standard-searchbox>input{box-sizing:border-box;width:100%;min-width:0;height:100%;padding:0 calc(var(--editor-control-height) + var(--editor-panel-padding)) 0 26px;border:0;border-radius:inherit;outline:0;box-shadow:none;background:transparent;color:inherit;font:var(--weight-regular) var(--text-search)/normal var(--font-sans);appearance:none}
+.docs-ui .standard-searchbox>input::placeholder{color:var(--color-text-secondary);opacity:1}
+.docs-ui .standard-searchbox>input::-webkit-search-cancel-button{appearance:none}
+.docs-ui .standard-searchbox:has(>input:focus-visible)::after{content:'';position:absolute;left:var(--shape-control);right:var(--shape-control);bottom:-2px;height:2px;background:var(--color-focus);pointer-events:none}
+.docs-ui .standard-searchbox>input:focus-visible{border:0;outline:0;box-shadow:none}
+.docs-ui .standard-searchbox .searchbox-clear{position:absolute;right:0;display:grid;place-items:center;width:var(--editor-control-height);height:var(--editor-control-height);padding:var(--space-1);border:0;border-radius:var(--shape-control);background:transparent;color:var(--color-text-primary);box-shadow:none;cursor:pointer}
+.docs-ui .standard-searchbox .searchbox-clear:hover{color:var(--color-action-hover)}
+.docs-ui .standard-searchbox .searchbox-clear:focus-visible{outline:1px solid var(--color-focus);outline-offset:2px;box-shadow:none;background-image:none}
+.docs-ui .standard-searchbox[data-disabled=true]{color:color-mix(in srgb,var(--color-text-primary) 65%,var(--color-surface))}
+.docs-ui .standard-searchbox[data-disabled=true]>svg,.docs-ui .standard-searchbox>input:disabled::placeholder{color:inherit}
+.docs-ui .standard-searchbox>input:disabled{-webkit-text-fill-color:currentColor;opacity:1}
+@media(forced-colors:active){.docs-ui .standard-searchbox:has(>input:focus-visible)::after{height:0;border-bottom:2px solid Highlight;background:none;forced-color-adjust:none}.docs-ui .standard-searchbox .searchbox-clear:focus-visible{outline:1px solid Highlight;outline-offset:2px;box-shadow:none;border:0;background-image:none;forced-color-adjust:auto}.docs-ui .standard-searchbox[data-disabled=true]{color:GrayText}}
+
+.docs-ui :is(.standard-segmented,[data-docs-segmented]){box-sizing:border-box;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;flex:none;gap:var(--space-half);width:max-content;max-width:100%;min-width:0;padding:var(--space-half);border:0;border-radius:var(--shape-control);background:var(--color-bg-secondary)}
+.docs-ui :is(.standard-segmented,[data-docs-segmented])>:is(button,a){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:24px;padding:0 var(--editor-panel-padding);border:0;border-radius:calc(var(--shape-control) - var(--space-half));color:var(--color-text-primary);background:transparent;box-shadow:none;font:var(--weight-regular) var(--editor-value-size)/var(--leading-normal) var(--font-sans);white-space:normal;overflow:visible;overflow-wrap:anywhere;text-overflow:clip;cursor:pointer}
+.docs-ui :is(.standard-segmented,[data-docs-segmented])>:is(button,a):is([aria-pressed=true],[aria-selected=true],[aria-current=true]){background:var(--color-surface);font-weight:var(--weight-bold);box-shadow:none}
+.docs-ui :is(.standard-segmented,[data-docs-segmented])>:is(button,a):hover:not(:disabled):not(:is([aria-pressed=true],[aria-selected=true],[aria-current=true])){background:var(--color-surface-hover)}
+.docs-ui :is(.standard-segmented,[data-docs-segmented])>:is(button,a):focus-visible{outline:0;box-shadow:none;background-image:linear-gradient(var(--color-focus),var(--color-focus));background-size:calc(100% - 16px) 1px;background-position:center bottom;background-repeat:no-repeat}
+.docs-ui :is(.standard-segmented,[data-docs-segmented])>:is(button,a):disabled{color:color-mix(in srgb,var(--color-text-primary) 65%,var(--color-surface));opacity:1;cursor:default}
+.docs-ui :is(.standard-segmented,[data-docs-segmented]) svg{flex:none;width:14px;height:14px}
+/* A panel owns the available header width. Compact standalone view switches keep their intrinsic size. */
+.docs-ui .panel-heading>:is(.standard-segmented,[data-docs-segmented]){display:grid;flex:1 1 0;width:auto;min-width:0}
+.docs-ui .owned-panel-tabs>:is(.standard-segmented,[data-docs-segmented]){display:grid;width:100%;min-width:0}
+.docs-ui .component-stage[data-component-kind=segmented] :is(.standard-segmented,[data-docs-segmented]):not([data-icon-only=true]){width:100%}
+@media(forced-colors:active){.docs-ui :is(.standard-segmented,[data-docs-segmented])>:is(button,a):is([aria-pressed=true],[aria-selected=true],[aria-current=true]){background:Highlight;color:HighlightText}.docs-ui :is(.standard-segmented,[data-docs-segmented])>:is(button,a):focus-visible{outline:0;box-shadow:none;border:0;background-image:linear-gradient(Highlight,Highlight);forced-color-adjust:none}.docs-ui :is(.standard-segmented,[data-docs-segmented])>:is(button,a):disabled{color:GrayText}}
+
+/* Bind reviewed App control ingredients to the documentation's existing neutral roles. */
+.docs-ui{--space-half:2px;--space-1:4px;--space-2:8px;--space-3:12px;--shape-control:var(--docs-radius);--editor-panel-padding:8px;--editor-control-height:40px;--editor-value-size:13px;--text-search:13px;--leading-normal:1.5;--weight-regular:400;--weight-bold:700;--font-sans:var(--docs-font);--color-text-primary:var(--docs-text);--color-text-secondary:var(--docs-secondary);--color-surface:var(--docs-surface);--color-surface-hover:var(--docs-hover);--color-bg-secondary:var(--docs-canvas);--color-action-hover:var(--docs-secondary);--color-focus:var(--docs-text)}
+.docs-ui .rail-search{background:transparent;box-shadow:none}
+.docs-ui .rail-search::after{content:none}
+.docs-ui .rail-search>.standard-searchbox{position:relative;left:auto;top:auto;transform:none;pointer-events:auto}
+.docs-ui .standard-searchbox>svg{width:14px;height:14px}
+.docs-ui .standard-searchbox>input{min-height:0;max-width:none}
+.docs-ui .standard-searchbox>button.searchbox-clear{min-height:0}
+.docs-ui .standard-searchbox .searchbox-clear:focus-visible{outline:1px solid var(--docs-text);outline-offset:2px;box-shadow:none;background-image:none}
+.docs-ui :is(a,summary):focus-visible,.docs-ui .docs-main a:focus-visible{outline:0;box-shadow:none;background-image:linear-gradient(var(--docs-text),var(--docs-text));background-size:calc(100% - 2 * var(--docs-radius)) 1px;background-position:center bottom;background-repeat:no-repeat}
+.docs-ui .content-info-trigger:focus-visible::after{content:none}
+.docs-ui .preview-panel{max-width:var(--preview-max)}
+.docs-ui .preview-panel>.preview-stage{padding:0;min-height:0;background:transparent;border-radius:0}
+.docs-ui [data-docs-segmented]>:is(button,a){min-height:var(--docs-segment-height,40px);font-size:13px;text-decoration:none}
+.docs-ui .rail-package-switcher{display:grid;width:100%;margin-bottom:12px;--docs-segment-height:40px}
+.docs-ui .surface-view-switch{--docs-segment-height:44px}
+.docs-ui :is(button,a)[data-docs-button]{border:0;border-radius:var(--docs-radius);box-shadow:none;background:var(--docs-hover);color:var(--docs-text)}
+.docs-ui :is(button,a)[data-docs-button=secondary]:hover:not(:disabled){background:var(--docs-selected)}
+.docs-ui :is(button,a)[data-docs-button=secondary]{padding:var(--space-2) var(--space-3)}
+.docs-ui :is(button,a)[data-docs-button=secondary][aria-pressed=true]{background:var(--docs-selected)}
+.docs-ui button[data-docs-icon-only=true]{padding:var(--space-2)}
+.docs-ui :is(button,a)[data-docs-button=secondary]:focus-visible{outline:1px solid var(--docs-text);outline-offset:2px;box-shadow:none;background-image:none}
+.docs-ui :is(button,a)[data-docs-button=tertiary]{background:transparent;box-shadow:none}
+.docs-ui :is(button,a)[data-docs-button=tertiary]:hover:not(:disabled){color:var(--docs-secondary);background:transparent}
+.docs-ui :is(button,a)[data-docs-button=tertiary]:active:not(:disabled){color:var(--docs-text);background:transparent}
+.docs-ui :is(button,a)[data-docs-button=tertiary]:is(:focus-visible,[aria-pressed=true]){outline:0;box-shadow:none;background-image:linear-gradient(var(--docs-text),var(--docs-text));background-size:calc(100% - 2 * var(--docs-radius)) 1px;background-position:center bottom;background-repeat:no-repeat}
+.docs-ui [data-docs-segmented]>:is(button,a){background:transparent;box-shadow:none;border-radius:calc(var(--docs-radius) - var(--space-half));padding:0 var(--editor-panel-padding)}
+.docs-ui [data-docs-segmented]>:is(button,a):is([aria-selected=true],[aria-pressed=true],[aria-current=true]){background:var(--docs-surface);font-weight:700}
+.docs-ui [data-docs-segmented]>:is(button,a):focus-visible{outline:0;box-shadow:none;background-image:linear-gradient(var(--docs-text),var(--docs-text));background-size:calc(100% - 2 * var(--docs-radius)) 1px;background-position:center bottom;background-repeat:no-repeat}
+.docs-ui :is(input,select,textarea):disabled,.docs-ui :is(button,a)[data-docs-button]:disabled{color:color-mix(in srgb,var(--docs-text) 65%,var(--docs-surface));opacity:1;cursor:default}
+.docs-ui :is(select,textarea,input:not([type=checkbox],[type=radio],[type=search])){border:0;border-radius:var(--docs-radius);background:var(--docs-hover)}
+.docs-ui :is(select,textarea,input:not([type=checkbox],[type=radio],[type=search])):focus-visible{outline:0;box-shadow:none;background-image:linear-gradient(var(--docs-text),var(--docs-text));background-size:calc(100% - 2 * var(--docs-radius)) 1px;background-position:center bottom;background-repeat:no-repeat}
+.docs-ui input[type=checkbox]{appearance:none;position:relative;flex:0 0 16px;width:16px;height:16px;min-height:0;padding:0;margin:0 8px 0 0;vertical-align:middle;border:0;border-radius:4px;background:color-mix(in srgb,var(--docs-text) 46%,var(--docs-surface));box-shadow:none;cursor:pointer}
+.docs-ui input[type=checkbox]:checked{background-color:var(--docs-text);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8 3 3 5-6' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+[data-theme=dark] .docs-ui input[type=checkbox]:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 8 3 3 5-6' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.docs-ui input[type=checkbox]:focus-visible{outline:0;box-shadow:0 2px var(--docs-text)}
+.docs-ui input[type=checkbox]:focus-visible{box-shadow:none}
+.docs-ui input[type=checkbox]:focus-visible::after{content:'';position:absolute;left:3px;right:3px;bottom:-1px;height:1px;background:var(--docs-text);pointer-events:none}
+@media(forced-colors:active){.docs-ui .standard-searchbox{background:Canvas}.docs-ui :is(button,a)[data-docs-button=secondary]:focus-visible{outline-color:Highlight}.docs-ui :is(button,a,input,select,textarea):focus-visible{forced-color-adjust:auto}.docs-ui input[type=checkbox]{appearance:auto;background:Canvas}.docs-ui [data-docs-segmented]>:is(button,a):is([aria-selected=true],[aria-pressed=true],[aria-current=true]){background:Highlight;color:HighlightText}}
+@media(forced-colors:active){.docs-ui :is(a,summary,select,textarea,input:not([type=search])):focus-visible,.docs-ui :is(button,a)[data-docs-button=tertiary]:focus-visible,.docs-ui [data-docs-segmented]>:is(button,a):focus-visible{background-image:none;box-shadow:none;outline:0;border:0;border-bottom:1px solid Highlight}.docs-ui .standard-searchbox:has(>input:focus-visible)::after{background:Highlight;forced-color-adjust:none}}
+
+.docs-ui input[type=checkbox]:focus-visible{border-bottom:0}
+@media(forced-colors:active){.docs-ui input[type=checkbox]:focus-visible::after{background:Highlight}}
+
+/* Navigational Buttons use the same secondary response tokens as action Buttons. */
+.docs-ui .docs-main a[data-docs-button=secondary]:hover{background:var(--aemilia-secondary-hover);color:var(--docs-text)}
+.docs-ui .docs-main a[data-docs-button=secondary]:active{background:var(--aemilia-secondary-pressed);color:var(--docs-text)}
+
+/* Button ingredients. A consuming component's more specific state rules take precedence. */
+:where(:root,.button-playground,.preview-source-shell,.docs-ui){
+ --aemilia-primary-hover:color-mix(in srgb,var(--color-cta) 80%,var(--color-surface));
+ --aemilia-primary-pressed:color-mix(in srgb,var(--color-cta) 64%,var(--color-surface));
+ --aemilia-secondary-hover:color-mix(in srgb,var(--color-text-primary) 20%,var(--color-surface));
+ --aemilia-secondary-pressed:color-mix(in srgb,var(--color-text-primary) 35%,var(--color-surface));
+ --aemilia-tertiary-hover:color-mix(in srgb,var(--color-action-primary,var(--color-text-primary)) 65%,var(--color-surface));
+ --aemilia-tertiary-pressed:color-mix(in srgb,var(--color-action-primary,var(--color-text-primary)) 78%,var(--color-surface));
+}
+:where(.button-playground.button-matrix,.preview-source-shell:not([data-preview-package=landing]),:root:has(.preview-source-shell:not([data-preview-package=landing]))) .button.primary:is(:hover,[data-state=hover]):where(:not(:disabled)),
+:where(:root:has(.preview-source-shell:not([data-preview-package=landing]))) :where(button[data-aemilia-variant=primary]:not(.button)):hover:not(:disabled){background:var(--aemilia-primary-hover);color:var(--color-cta-ink);filter:none}
+:where(.button-playground.button-matrix,.preview-source-shell:not([data-preview-package=landing]),:root:has(.preview-source-shell:not([data-preview-package=landing]))) .button.primary:is(:active,[data-state=pressed]):where(:not(:disabled)),
+:where(:root:has(.preview-source-shell:not([data-preview-package=landing]))) :where(button[data-aemilia-variant=primary]:not(.button)):active:not(:disabled){background:var(--aemilia-primary-pressed);color:var(--color-cta-ink);filter:none}
+:where(.button-playground.button-matrix,.preview-source-shell:not([data-preview-package=landing]),:root:has(.preview-source-shell:not([data-preview-package=landing])),.docs-ui) .button.secondary:is(:hover,[data-state=hover]):where(:not(:disabled)),
+:where(.docs-ui) button[data-docs-button=secondary]:where(:not([role=tab],[aria-pressed],[aria-selected])):hover:not(:disabled){background:var(--aemilia-secondary-hover);color:var(--color-text-primary);filter:none}
+:where(.button-playground.button-matrix,.preview-source-shell:not([data-preview-package=landing]),:root:has(.preview-source-shell:not([data-preview-package=landing])),.docs-ui) .button.secondary:is(:active,[data-state=pressed]):where(:not(:disabled)),
+:where(.docs-ui) button[data-docs-button=secondary]:where(:not([role=tab],[aria-pressed],[aria-selected])):active:not(:disabled){background:var(--aemilia-secondary-pressed);color:var(--color-text-primary);filter:none}
+:where(.button-playground.button-matrix,.preview-source-shell:not([data-preview-package=landing]),:root:has(.preview-source-shell:not([data-preview-package=landing])),.docs-ui) .button.text-button:where(:not(.collaboration-tool)):is(:hover,[data-state=hover]):where(:not(:disabled)),
+:where(.docs-ui) button[data-docs-button=tertiary]:hover:not(:disabled){color:var(--aemilia-tertiary-hover);filter:none}
+:where(.button-playground.button-matrix,.preview-source-shell:not([data-preview-package=landing]),:root:has(.preview-source-shell:not([data-preview-package=landing])),.docs-ui) .button.text-button:where(:not(.collaboration-tool)):is(:active,[data-state=pressed]):where(:not(:disabled)),
+:where(.docs-ui) button[data-docs-button=tertiary]:active:not(:disabled){color:var(--aemilia-tertiary-pressed);filter:none}
+/* No fallback tertiary selector: rows, disclosures, segments and component-owned icon actions are not Button specimens. */
+:where(.button-playground.button-matrix,.preview-source-shell:not([data-preview-package=landing]),:root:has(.preview-source-shell:not([data-preview-package=landing]))) .button.text-button:where(:not(.collaboration-tool)):is(:hover,:active,[data-state=hover],[data-state=pressed]):where(:not(:disabled)){background:transparent;box-shadow:none}
+@media(forced-colors:active){
+ :where(.button-playground.button-matrix,.preview-source-shell,.docs-ui) :where(.button:not(.collaboration-tool),button[data-docs-button]):is(:hover,:active):not(:disabled){forced-color-adjust:auto;color:HighlightText;background:Highlight}
+}
+
+/* Padded icon actions are Buttons. Inputs, pivots, rows and unpadded text actions
+   retain their own focus treatment; no tag-based Button fallback. */
+:root:has(.app-shell:not([data-preview-package=landing])) button:is(.button.primary,.button.secondary,.icon-button,.editor-icon-button,.searchbox-clear,.tooltip-preview-target):not(.collaboration-tool,.editor-toolbar-button,[role=tab],[role=menuitem],[role=menuitemradio],[role=option]):focus-visible,
+:root:has(.docs-ui) button:is(.searchbox-clear,[data-docs-icon-only=true]):not([role=tab],[role=menuitem],[role=option]):focus-visible{
+ outline:1px solid var(--color-text-primary,var(--docs-text));outline-offset:2px;box-shadow:none;background-image:none;border-bottom:0;
+}
+/* The close glyph needs a real padded target; preserve all other dialog geometry. */
+:root:has(.app-shell:not([data-preview-package=landing])) .flow-dialog-heading>button.icon-button{
+ box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;
+ width:auto;height:auto;min-width:var(--editor-control-height,30px);min-height:var(--editor-control-height,30px);
+ padding:var(--space-1,4px);border-radius:var(--shape-control,8px);
+}
+@media(pointer:coarse){:root:has(.app-shell:not([data-preview-package=landing])) .flow-dialog-heading>button.icon-button{min-width:44px;min-height:44px}}
+@media(forced-colors:active){
+ :root:has(.app-shell:not([data-preview-package=landing])) button:is(.button.primary,.button.secondary,.icon-button,.editor-icon-button,.searchbox-clear,.tooltip-preview-target):not(.collaboration-tool,.editor-toolbar-button,[role=tab],[role=menuitem],[role=menuitemradio],[role=option]):focus-visible,
+ :root:has(.docs-ui) button:is(.searchbox-clear,[data-docs-icon-only=true]):not([role=tab],[role=menuitem],[role=option]):focus-visible{
+  outline-color:Highlight;box-shadow:none;background-image:none;border-bottom:0;forced-color-adjust:auto;
+ }
+}
+/* A focused action inside a compound input must not also focus the input surface. */
+:root:has(.app-shell:not([data-preview-package=landing])) .review-field-control:has(button:is(.icon-button,.editor-icon-button):focus-visible)::after{content:none}
+:root:has(.app-shell:not([data-preview-package=landing])) :is(.pp-field,.editor-field-shell):has(button:is(.icon-button,.editor-icon-button):focus-visible){background-image:none}
+
+@media(forced-colors:active){
+ :root:has(.app-shell:not([data-preview-package=landing])) .standard-searchbox:has(>input:focus-visible)::after,
+ :root:has(.docs-ui) .standard-searchbox:has(>input:focus-visible)::after{height:0;border-bottom:2px solid Highlight;background:none;forced-color-adjust:none}
+ :root:has(.app-shell:not([data-preview-package=landing])) .standard-searchbox>input:focus-visible,
+ :root:has(.docs-ui) .standard-searchbox>input:focus-visible{border:0;outline:0;box-shadow:none;background-image:none}
+}

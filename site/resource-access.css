@@ -1,0 +1,10 @@
+.member-resource-page{padding-bottom:calc(var(--access-notice-space,100px) + 32px)}
+.member-content-preview{margin:28px 0 0;line-height:0;pointer-events:none;user-select:none}
+.member-content-preview img{display:block;width:auto;max-width:100%;height:auto;object-fit:contain;object-position:left top}
+.docs-ui .member-access-notice{position:fixed;bottom:0;z-index:25;display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:0;padding:16px 0 20px;border:0;border-radius:0;background:var(--docs-surface);color:var(--docs-text);box-shadow:0 -12px 18px var(--docs-surface);font:15px/1.5 var(--docs-font)}
+.member-access-notice p{flex:1 1 420px;min-width:0;margin:0}
+.docs-ui .member-access-notice [data-docs-button]{flex:none;min-height:40px;white-space:nowrap;padding:8px 12px;font-size:13px}
+body:has(#aemilia-storybook-access:popover-open) .member-access-notice{visibility:hidden}
+@media(pointer:coarse){.docs-ui .member-access-notice [data-docs-button]{min-height:44px}}
+@media(max-height:600px){.docs-ui .member-access-notice{max-height:50dvh;overflow:auto}}
+@media(forced-colors:active){.docs-ui .member-access-notice{box-shadow:none}}

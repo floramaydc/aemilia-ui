@@ -1,0 +1,11 @@
+// Guidance tabs keep their native layout and keyboard behavior without loading private capture catalogs.
+for(const prefix of['content','focus','motion','surface']){
+ const tabs=[...document.querySelectorAll(`[data-${prefix}-view]`)];if(!tabs.length)continue;
+ function select(tab,focus=false){const view=tab.getAttribute(`data-${prefix}-view`);for(const t of tabs){const active=t===tab;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1}for(const panel of document.querySelectorAll(`[data-${prefix}-panel]`))panel.hidden=panel.getAttribute(`data-${prefix}-panel`)!==view;for(const link of document.querySelectorAll('[data-topic-link]')){const panel=document.getElementById(link.dataset.topicLink)?.closest(`[data-${prefix}-panel]`);if(panel)link.closest('li').hidden=panel.hidden}if(focus)tab.focus();document.querySelector('.docs-content-scroll')?.dispatchEvent(new Event('scroll'))}
+ for(const[i,tab]of tabs.entries()){tab.addEventListener('click',()=>select(tab));tab.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();select(tabs[event.key==='Home'?0:event.key==='End'?tabs.length-1:(i+(event.key==='ArrowRight'?1:tabs.length-1))%tabs.length],true)})}
+ const requested=new URLSearchParams(location.search).get('view');select(tabs.find(t=>t.getAttribute(`data-${prefix}-view`)===requested)||tabs[0]);
+}
+const gallery=document.querySelector('.type-family-gallery'),text=document.querySelector('[data-type-text]'),size=document.querySelector('[data-type-size]');
+function updateType(){if(!gallery)return;for(const p of gallery.querySelectorAll('[data-type-preview]'))p.textContent=text.value||'Make room for ideas.';gallery.style.setProperty('--type-preview-size',size.value+'px');document.querySelector('[data-type-size-label]').value=size.value+' px'}
+text?.addEventListener('input',updateType);size?.addEventListener('input',updateType);
+for(const button of document.querySelectorAll('[data-type-weight]'))button.addEventListener('click',()=>{gallery.style.setProperty('--type-preview-weight',button.dataset.typeWeight);for(const b of document.querySelectorAll('[data-type-weight]'))b.setAttribute('aria-pressed',String(b===button))});
