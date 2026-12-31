@@ -1,5 +1,3 @@
-> **Draft for review.** This README is not approved wording yet. Nothing here ships until Flora approves the exact text.
-
 # Aemilia
 
 Aemilia is Toybox’s design system. Explore foundations, components and practical interface patterns for consistent, accessible experiences.
@@ -45,6 +43,10 @@ npm run check
 ```
 
 Links to sign in and to members’ resources work on the hosted site, not on your local copy.
+
+## Open in Toybox
+
+Sign in to Toybox. On Projects, choose **Add a project** → **GitHub repository...**, enter `floramaydc/aemilia-ui`, and press **Connect**. If asked, choose **Authorize GitHub** (needed once, even for public repositories). Then press **Add project**.
 
 ## Members’ resources
 
